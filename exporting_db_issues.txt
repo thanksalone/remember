@@ -1,0 +1,44 @@
+
+
+*****exporting first
+
+>>>> /bin
+
+>>
+>> mysqldump -u root -p office_db > f:/office_db.sql @@@try it first
+//>> "C:\MariaDB\bin\mysqldump.exe" -u root -p office_db > C:\office_db.sql **optional if first not worked
+>> password
+
+**** importing
+...... then past in specified loction other server like vps
+... create table of that name that is exporting
+
+>> sudo mysql
+>> CREATE DATABASE office_db;
+>> SHOW DATABASES;
+.... you should see that DATABASE like office_db
+>> EXIT;
+
+>> mysql -u root office_db < /home/ali/office_db.sql *** at end path where where sql file placed
+//>> sudo mysql office_db < /home/ali/office_db.sql ***optional if sudo is required
+
+
+
+&&& Unknown collation: utf8mb4_uca1400_ai_ci
+This happens because:
+Your local MariaDB is newer (11.x), which uses utf8mb4_uca1400_ai_ci.
+Your VPS MariaDB is 10.6, which does not support that collation.
+The import stopped at line 26, so no tables were imported.
+
+Step 1: Replace the unsupported collation
+On the VPS, run:
+>> sed -i 's/utf8mb4_uca1400_ai_ci/utf8mb4_unicode_ci/g' /home/ali/office_db.sql
+
+
+Step 2: Verify it was replaced
+Run:
+>> grep "uca1400" /home/ali/office_db.sql
+
+Step 3: Import again
+>> sudo mysql office_db < /home/ali/office_db.sql
+ 
